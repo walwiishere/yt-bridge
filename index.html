@@ -15,7 +15,7 @@
     const start = p.get('start') || 0;
     if (/^[\w-]{11}$/.test(id || '')) {
       const iframe = document.getElementById('player');
-      iframe.src = `https://youtube-nocookie.com{id}?enablejsapi=1&autoplay=1&mute=1&controls=0&playsinline=1&rel=0&cc_load_policy=0&start=${start}&origin=${encodeURIComponent(location.origin)}`;
+iframe.src = `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&autoplay=1&mute=1&controls=0&playsinline=1&rel=0&cc_load_policy=0&start=${start}&origin=${encodeURIComponent(location.origin)}`;
       window.addEventListener('message', (e) => {
         if (e.source === iframe.contentWindow) window.parent.postMessage(e.data, '*');
         else if (e.source === window.parent) iframe.contentWindow.postMessage(e.data, 'https://youtube-nocookie.com');
